@@ -44,6 +44,9 @@ jobs:
           git add -A
           git commit -qm "list $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
+      - name: Purge jsDelivr
+        # fallback list URL: jsDelivr caches gh-pages files 12 h; purge keeps it as fresh as Pages
+        run: curl -fsS -m 30 -o /dev/null "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@gh-pages/list.json" || echo "purge failed (ignored)"
       - name: Keep schedule alive
         # public repos: GitHub disables a cron workflow after 60 days without repo activity
         run: |
