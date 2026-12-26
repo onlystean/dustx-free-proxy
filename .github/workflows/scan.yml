@@ -1,0 +1,44 @@
+name: scan
+# Every 30 min: check public proxy lists, publish list.json + site to the gh-pages branch (GitHub Pages).
+# No third-party actions: plain git + python3 of the runner.
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout
+        run: |
+          git clone -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" src
+          mkdir prev out
+          if git -C src fetch -q --depth=1 origin gh-pages; then
+            for f in list.json hist.json; do git -C src show "FETCH_HEAD:$f" > "prev/$f" 2>/dev/null || rm -f "prev/$f"; done
+          fi
+          ls -l prev
+      - name: Scan
+        run: python3 -I src/scan/build.py prev out 500
+      - name: Publish
+        run: |
+          cp -r src/site/. out/
+          touch out/.nojekyll
+          cd out
+          git init -q -b gh-pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm "list $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
+      - name: Keep schedule alive
+        # public repos: GitHub disables a cron workflow after 60 days without repo activity
+        run: curl -fsS -o /dev/null -X PUT -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/scan.yml/enable"
