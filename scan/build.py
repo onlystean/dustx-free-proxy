@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # List builder (GitHub Actions cron): candidates = public source lists + previous hist -> scan.py check -> OUT/list.json + OUT/hist.json.
 #   python3 -I scan/build.py PREV_DIR OUT_DIR [conc]     PREV_DIR = files of the previous run (may be empty)
-# list.json {"t": epoch, "n": candidates, "ok": alive, "c": {CC: [[scheme, host, port, ms, streak], ...]}}: per country stable first, then fast; <= PER_CC.
+# list.json {"t": epoch, "n": candidates, "ok": alive, "c": {CC: [[scheme, host, port, ms, streak], ...]}, "v": newest extension release}: per country stable first, then fast; <= PER_CC.
+#   v = env EXT_V (workflow: GitHub releases/latest tag); missing/bad -> previous list's v. Popup shows "update available" when v > its version.
 # hist.json {"scheme host port": {"n": passes in a row, "f": fails in a row}}: a failed proxy stays a candidate for DROP_F runs, unlisted.
-import importlib.util, json, os, shutil, sys, time
+import importlib.util, json, os, re, shutil, sys, time
 D = os.path.dirname(os.path.abspath(__file__))
 _sp = importlib.util.spec_from_file_location('scan', os.path.join(D, 'scan.py')); scan = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(scan)
 PER_CC, DROP_F, MIN_OK = 20, 6, 50
@@ -17,6 +18,13 @@ def load(p):
 def save(p, o):
     with open(p + '.new', 'w') as f: json.dump(o, f, separators=(',', ':'))
     os.replace(p + '.new', p)
+
+
+def ext_v(prev):
+    good = lambda v: isinstance(v, str) and re.fullmatch(r'\d+(\.\d+){0,3}', v)
+    v = os.environ.get('EXT_V', '').strip()
+    if not good(v): v = load(os.path.join(prev, 'list.json')).get('v')
+    return v if good(v) else ''
 
 
 def note(s):  # Actions log annotation + job summary
@@ -38,6 +46,8 @@ def main():
     was = sum(1 for v in hist.values() if v.get('n'))
     if len(ok) < MIN_OK and was >= 2 * MIN_OK:  # runner network trouble: keep the previous list
         for f in ('list.json', 'hist.json'): shutil.copy(os.path.join(prev, f), os.path.join(out, f))
+        L, v = load(os.path.join(out, 'list.json')), ext_v(prev)
+        if v and L.get('c') and L.get('v') != v: L['v'] = v; save(os.path.join(out, 'list.json'), L)
         note('::warning::only %d of %d alive (previous run %d), previous list kept' % (len(ok), len(cand), was)); return 0
     new, c = {}, {}
     for x in ok:
@@ -46,7 +56,9 @@ def main():
     for k, v in hist.items():
         if k not in new and v.get('f', 0) + 1 < DROP_F: new[k] = {'n': 0, 'f': v.get('f', 0) + 1}
     for cc in c: c[cc] = sorted(c[cc], key=lambda e: (-min(e[4], 12), e[3]))[:PER_CC]
-    save(os.path.join(out, 'list.json'), {'t': int(time.time()), 'n': len(cand), 'ok': len(ok), 'c': dict(sorted(c.items()))})
+    L, v = {'t': int(time.time()), 'n': len(cand), 'ok': len(ok), 'c': dict(sorted(c.items()))}, ext_v(prev)
+    if v: L['v'] = v
+    save(os.path.join(out, 'list.json'), L)
     save(os.path.join(out, 'hist.json'), new)
     note('alive %d of %d, countries %d, listed %d, %ds' % (len(ok), len(cand), len(c), sum(map(len, c.values())), time.time() - t0))
     return 0

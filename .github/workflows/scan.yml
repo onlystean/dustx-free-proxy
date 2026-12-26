@@ -26,6 +26,11 @@ jobs:
             for f in list.json hist.json; do git -C src show "FETCH_HEAD:$f" > "prev/$f" 2>/dev/null || rm -f "prev/$f"; done
           fi
           ls -l prev
+      - name: Latest release
+        # newest extension version with its zip uploaded -> list.json "v" (popup "update available"); API failure / no zip -> build.py keeps the previous v
+        run: |
+          v=$(curl -fsS --max-time 20 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" | python3 -Ic 'import json,sys; r=json.load(sys.stdin); print(r["tag_name"].lstrip("v") if any(a.get("name")=="dustx-free-proxy.zip" and a.get("state")=="uploaded" for a in r.get("assets",[])) else "")') || v=
+          echo "EXT_V=$v" >> "$GITHUB_ENV"; echo "release: ${v:-?}"
       - name: Scan
         run: python3 -I src/scan/build.py prev out 500
       - name: Publish

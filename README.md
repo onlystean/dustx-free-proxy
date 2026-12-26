@@ -10,8 +10,10 @@ Free public proxies by country, re-checked every 30 minutes, and a Chrome extens
 ## list.json
 
 ```
-{"t": unix time, "n": candidates, "ok": alive, "c": {"US": [["http", "1.2.3.4", 8080, 512, 7], ...], ...}}
+{"t": unix time, "n": candidates, "ok": alive, "c": {"US": [["http", "1.2.3.4", 8080, 512, 7], ...], ...}, "v": "1.2.0"}
 ```
+
+`v`: newest extension release (GitHub releases/latest); the popup offers **Update** when it is above its own version.
 
 Entry: `[scheme (http | socks4 | socks5), host, port, ms (measured from the GitHub runner), streak (checks passed in a row)]`. Per country: stable first, then fast, at most 20.
 

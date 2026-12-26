@@ -1,7 +1,9 @@
 // DUSTX Free Proxy: whole-browser proxy from a public list re-checked every 30 min by GitHub Actions (repo onlystean/dustx-free-proxy).
-// State (chrome.storage.local): list {t,c}, listAt, st {on,cc,px,ip,ms,busy,msg,err,fails}, direct {ip,cc,at}, bad {key:ts}.
-// Network: list from GitHub Pages (mirrors: raw.githubusercontent, jsDelivr), country check via www.cloudflare.com/cdn-cgi/trace. Nothing else, no telemetry.
+// State (chrome.storage.local): list {t,c,v}, listAt, st {on,cc,px,ip,ms,busy,msg,err,fails}, direct {ip,cc,at}, bad {key:ts}.
+// Network: list from GitHub Pages (mirrors: raw.githubusercontent, jsDelivr), country check via www.cloudflare.com/cdn-cgi/trace,
+// popup "Update" click only: tab with the GitHub release zip. Nothing else, no telemetry.
 const REPO = 'onlystean/dustx-free-proxy';
+const ZIP = 'https://github.com/' + REPO + '/releases/latest/download/dustx-free-proxy.zip';
 const LIST_URLS = ['https://onlystean.github.io/dustx-free-proxy/list.json',
   'https://raw.githubusercontent.com/' + REPO + '/gh-pages/list.json', 'https://cdn.jsdelivr.net/gh/' + REPO + '@gh-pages/list.json'];
 const TRACE = 'https://www.cloudflare.com/cdn-cgi/trace';
@@ -156,6 +158,10 @@ chrome.runtime.onMessage.addListener((m, s, reply) => {
     if (m.cmd === 'connect') connect(m.cc);
     else if (m.cmd === 'next') { const st = await get('st'); if (st && st.cc) connect(st.cc, st.px ? key(st.px) : undefined); }
     else if (m.cmd === 'off') await off('');
+    else if (m.cmd === 'update') { // GitHub install = no auto-update: new zip + Extensions page, user drags it (same id -> replaced in place)
+      await chrome.tabs.create({ url: 'chrome://extensions' });
+      await chrome.tabs.create({ url: ZIP, active: false });
+    }
     else if (m.cmd === 'open') {
       refreshList(false);
       const st = await get('st');

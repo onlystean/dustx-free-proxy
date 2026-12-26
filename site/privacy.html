@@ -29,6 +29,7 @@ code{background:#232a33;border:1px solid var(--line);border-radius:5px;padding:1
 <ul>
 <li><b>Proxy list.</b> A public JSON file from GitHub Pages (<code>onlystean.github.io</code>), with GitHub (<code>raw.githubusercontent.com</code>) and jsDelivr (<code>cdn.jsdelivr.net</code>) as mirrors. These services see an ordinary download request (your IP address), like for any website.</li>
 <li><b>Checks.</b> The extension requests <code>https://www.cloudflare.com/cdn-cgi/trace</code> directly and through the chosen proxy to show your IP and to verify the real exit country of the proxy. Cloudflare sees these requests.</li>
+<li><b>Update.</b> Only when you click <b>Update</b> in the popup: a tab downloads the new release zip from GitHub (<code>github.com</code>) and the extensions page opens. The newest version number comes inside the proxy list.</li>
 </ul>
 <h2>Public proxies</h2>
 <p>When you connect, the browser sends your traffic through a public proxy run by an unknown third party, taken from open lists on the internet. Its operator can see which sites you open (the content of HTTPS pages stays encrypted) and your IP address. The developer does not run, control or monitor these proxies. Use them to check how a site looks from another country, not to sign in to important accounts.</p>
@@ -52,6 +53,7 @@ code{background:#232a33;border:1px solid var(--line);border-radius:5px;padding:1
 <ul>
 <li><b>Список прокси.</b> Публичный JSON-файл с GitHub Pages (<code>onlystean.github.io</code>), зеркала: GitHub (<code>raw.githubusercontent.com</code>) и jsDelivr (<code>cdn.jsdelivr.net</code>). Эти сервисы видят обычный запрос на скачивание (ваш IP-адрес), как при открытии любого сайта.</li>
 <li><b>Проверки.</b> Расширение запрашивает <code>https://www.cloudflare.com/cdn-cgi/trace</code> напрямую и через выбранный прокси, чтобы показать ваш IP и проверить реальную страну выхода прокси. Cloudflare видит эти запросы.</li>
+<li><b>Обновление.</b> Только когда вы нажимаете <b>«Обновить»</b> в окне расширения: вкладка скачивает архив новой версии с GitHub (<code>github.com</code>) и открывается страница расширений. Номер новой версии приходит вместе со списком прокси.</li>
 </ul>
 <h2>Публичные прокси</h2>
 <p>При подключении браузер направляет трафик через публичный прокси неизвестного владельца из открытых списков в интернете. Его владелец видит, какие сайты вы открываете (содержимое HTTPS-страниц остаётся зашифрованным), и ваш IP-адрес. Разработчик не управляет этими прокси и не следит за ними. Используйте их, чтобы посмотреть сайт «из другой страны», а не для входа в важные аккаунты.</p>

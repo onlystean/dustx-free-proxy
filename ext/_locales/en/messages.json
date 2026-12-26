@@ -67,5 +67,14 @@
  },
  "errNone": {
   "message": "No servers for this country."
+ },
+ "upd": {
+  "message": "Version $1 is available"
+ },
+ "updBtn": {
+  "message": "Update"
+ },
+ "updHint": {
+  "message": "Downloads the zip and opens Extensions: drag the zip onto that page, it replaces this version."
  }
 }

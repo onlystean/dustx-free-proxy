@@ -3,6 +3,15 @@ const t = (k, ...a) => chrome.i18n.getMessage(k, a.map(String)) || k;
 const LANG = chrome.i18n.getUILanguage();
 const names = new Intl.DisplayNames([LANG, 'en'], { type: 'region' });
 const nm = cc => { try { return names.of(cc) || cc; } catch (e) { return cc; } };
+const VER = chrome.runtime.getManifest().version;
+const GH = !chrome.runtime.getManifest().update_url; // GitHub zip install (store installs update themselves)
+// dotted version a > b ("1.10.0" > "1.9.2"); anything else -> false
+function newer(a, b) {
+  if (typeof a !== 'string' || !/^\d+(\.\d+){0,3}$/.test(a)) return false;
+  const x = a.split('.').map(Number), y = b.split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+}
 let S = {};
 
 function row(cc, arr, cur) {
@@ -38,6 +47,8 @@ function render() {
   if (S.ctl && S.ctl !== 'controllable_by_this_extension' && S.ctl !== 'controlled_by_this_extension')
     err = t('ctlOther');
   $('err').hidden = !err; $('err').textContent = err;
+  const nv = GH && list && newer(list.v, VER) ? list.v : ''; // list.v = newest GitHub release (scan workflow)
+  $('upd').hidden = !nv; if (nv) $('updT').textContent = t('upd', nv);
   const L = $('list'); L.textContent = '';
   if (!list || !list.c) { L.innerHTML = '<div class="empty"></div>'; L.firstChild.textContent = S.listErr ? t('listErr', S.listErr) : t('loading'); $('info').textContent = ''; return; }
   const all = Object.keys(list.c).filter(cc => list.c[cc].length).sort((a, b) => nm(a).localeCompare(nm(b), LANG));
@@ -62,6 +73,8 @@ async function load() {
 chrome.storage.onChanged.addListener(ch => { for (const k in ch) S[k] = ch[k].newValue; render(); });
 document.documentElement.lang = LANG;
 $('off').textContent = t('disconnect'); $('next').textContent = t('next'); $('q').placeholder = t('search'); $('warn').textContent = t('warn');
+$('updB').textContent = t('updBtn'); $('updH').textContent = t('updHint');
+$('updB').onclick = () => chrome.runtime.sendMessage({ cmd: 'update' }); // worker opens the tabs: the popup closes on focus loss
 $('q').oninput = render;
 $('off').onclick = () => chrome.runtime.sendMessage({ cmd: 'off' });
 $('next').onclick = () => chrome.runtime.sendMessage({ cmd: 'next' });
