@@ -1,0 +1,71 @@
+{
+ "name": {
+  "message": "DUSTX Free Proxy"
+ },
+ "desc": {
+  "message": "Free proxies by country in one click. Public proxy list, checked automatically every 30 minutes."
+ },
+ "off": {
+  "message": "Off"
+ },
+ "disconnect": {
+  "message": "Disconnect"
+ },
+ "next": {
+  "message": "Another server"
+ },
+ "search": {
+  "message": "Search country"
+ },
+ "connecting": {
+  "message": "Connecting: $1"
+ },
+ "ipMs": {
+  "message": "IP $1 · $2 ms"
+ },
+ "yourIp": {
+  "message": "Your IP $1 ($2)"
+ },
+ "oneServer": {
+  "message": "Only one server in this country right now"
+ },
+ "ctlOther": {
+  "message": "Proxy settings of this browser are controlled by another extension or a policy: connecting will not work."
+ },
+ "listErr": {
+  "message": "The list did not load: $1"
+ },
+ "loading": {
+  "message": "Loading the list…"
+ },
+ "recent": {
+  "message": "Recent"
+ },
+ "all": {
+  "message": "All countries"
+ },
+ "nothing": {
+  "message": "Nothing found"
+ },
+ "row": {
+  "message": "$1 srv · $2 ms"
+ },
+ "foot": {
+  "message": "Countries: $1 · servers: $2 · checked $3 min ago"
+ },
+ "warn": {
+  "message": "Public proxies: the operator can see which sites you open. Do not sign in to important accounts."
+ },
+ "stUpdating": {
+  "message": "updating the list"
+ },
+ "stChecking": {
+  "message": "checking server $1 of $2"
+ },
+ "errDown": {
+  "message": "Servers of this country are not responding right now. Try another country."
+ },
+ "errNone": {
+  "message": "No servers for this country."
+ }
+}
