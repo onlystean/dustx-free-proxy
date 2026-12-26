@@ -41,4 +41,5 @@ jobs:
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
       - name: Keep schedule alive
         # public repos: GitHub disables a cron workflow after 60 days without repo activity
-        run: curl -fsS -o /dev/null -X PUT -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/scan.yml/enable"
+        run: |
+          curl -fsS -o /dev/null -X PUT -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/scan.yml/enable"
