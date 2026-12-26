@@ -26,6 +26,10 @@ code{background:#232a33;border:1px solid var(--line);border-radius:5px;padding:1
 h2{font-size:18px;margin:26px 0 10px}
 ul{margin:0;padding-left:20px;color:var(--mut)}ul li{margin-bottom:5px}
 .warn{border:1px solid #5a4a22;background:#2a2414;color:#e9d39a;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:22px}
+.pic{display:block;max-width:100%;height:auto;margin-top:12px;border-radius:8px;border:1px solid var(--line)}
+.copy{font:inherit;font-size:13px;color:var(--tx);background:#232a33;border:1px solid var(--line);border-radius:6px;padding:1px 9px;cursor:pointer}
+.copy:hover{border-color:var(--ok)}.copy.ok{color:var(--ok);border-color:var(--ok)}
+.nw{white-space:nowrap}.manual ol{margin-bottom:10px}.note{color:var(--mut);font-size:14px;margin:0 0 28px}
 .shot{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);display:block}
 .live{color:var(--ok)}
 footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
@@ -54,19 +58,25 @@ footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-s
 <div class="manual">
 <h2 data-l="en">Install in 1 minute</h2><h2 data-l="ru">Установка за 1 минуту</h2>
 <ol data-l="en">
-<li>Download the zip and extract it to a folder you will keep.</li>
-<li>Open <code>chrome://extensions</code> in the address bar.</li>
-<li>Turn on <b>Developer mode</b> (top right).</li>
-<li>Click <b>Load unpacked</b> and select the extracted folder.</li>
-<li>Pin the extension icon (puzzle button): done.</li>
+<li>Download the zip with the green button above. <b>Do not unpack it.</b></li>
+<li>Copy the address <code>chrome://extensions</code> <button class="copy" type="button" data-c="chrome://extensions">Copy</button>, paste it into the address bar and press Enter. Turn on <b>Developer mode</b> at the top right.
+<img class="pic" src="inst-dev-en.png" width="455" height="108" loading="lazy" alt="chrome://extensions page, Developer mode switch at the top right"></li>
+<li>Click the downloads icon on the toolbar and drag <b class="nw">dustx-free-proxy.zip</b> onto the page. Release when "Drop to install" appears. No downloads icon? Drag the file from your Downloads folder.
+<img class="pic" src="inst-drop-en.png" width="442" height="453" loading="lazy" alt="Downloads bubble: drag the zip onto the extensions page"></li>
+<li>Done: the globe icon is on the toolbar. No icon? Puzzle button, then pin. The zip can be deleted now. <b>Keep Developer mode on</b>: while it is off, the extension is disabled.
+<img class="pic" src="inst-done.png" width="442" height="46" loading="lazy" alt="Extension icon on the toolbar"></li>
 </ol>
 <ol data-l="ru">
-<li>Скачайте архив и распакуйте его в папку, которую не будете удалять.</li>
-<li>Откройте в адресной строке <code>chrome://extensions</code>.</li>
-<li>Справа вверху включите <b>«Режим разработчика»</b>.</li>
-<li>Нажмите <b>«Загрузить распакованное расширение»</b> и выберите распакованную папку.</li>
-<li>Закрепите значок расширения на панели (кнопка-пазл): готово.</li>
+<li>Скачайте архив зелёной кнопкой выше. <b>Распаковывать не нужно.</b></li>
+<li>Скопируйте адрес <code>chrome://extensions</code> <button class="copy" type="button" data-c="chrome://extensions">Копировать</button>, вставьте в адресную строку и нажмите Enter. Справа вверху включите <b>«Режим разработчика»</b>.
+<img class="pic" src="inst-dev-ru.png" width="455" height="108" loading="lazy" alt="Страница chrome://extensions, переключатель режима разработчика справа вверху"></li>
+<li>Нажмите значок загрузок на панели и перетащите <b class="nw">dustx-free-proxy.zip</b> на страницу. Отпустите, когда появится надпись «Чтобы установить расширение, перетащите его». Значка нет? Перетащите файл из папки «Загрузки».
+<img class="pic" src="inst-drop-ru.png" width="550" height="453" loading="lazy" alt="Список загрузок: перетащите архив на страницу расширений"></li>
+<li>Готово: значок с глобусом на панели. Нет значка? Кнопка-пазл, затем «Закрепить». Архив теперь можно удалить. <b>Не выключайте режим разработчика</b>: пока он выключен, расширение не работает.
+<img class="pic" src="inst-done.png" width="442" height="46" loading="lazy" alt="Значок расширения на панели"></li>
 </ol>
+<p class="note" data-l="en">Dragging does not work? Unpack the zip to a folder you will keep, click <b>Load unpacked</b> on the same page and select that folder.</p>
+<p class="note" data-l="ru">Не получается перетащить? Распакуйте архив в папку, которую не будете удалять, на той же странице нажмите <b>«Загрузить распакованное расширение»</b> и выберите эту папку.</p>
 </div>
 
 <h2 data-l="en">What it does</h2><h2 data-l="ru">Что умеет</h2>
@@ -102,6 +112,11 @@ if (STORE) document.getElementById('storeBtn').href = STORE; else document.body.
 const H = document.documentElement;
 function setLang(l) { H.lang = l; document.querySelectorAll('[data-set]').forEach(a => a.classList.toggle('on', a.dataset.set === l)); document.getElementById('shot').src = 'shot-' + l + '.png'; live(); }
 document.querySelectorAll('[data-set]').forEach(a => a.onclick = e => { e.preventDefault(); setLang(a.dataset.set); history.replaceState(null, '', '#' + a.dataset.set); });
+document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+  const o = b.dataset.o || (b.dataset.o = b.textContent), done = () => { b.textContent = H.lang === 'ru' ? 'Скопировано' : 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 2000); };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); };
+  (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.c) : Promise.reject()).then(done, sel);
+});
 let J = null;
 function live() {
   if (!J) return; const cc = Object.keys(J.c), n = cc.reduce((a, k) => a + J.c[k].length, 0), m = Math.max(0, Math.round((Date.now() / 1000 - J.t) / 60));
