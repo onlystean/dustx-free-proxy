@@ -21,7 +21,7 @@
   "message": "Подключение: $1"
  },
  "ipMs": {
-  "message": "IP $1 · $2 мс"
+  "message": "$2 мс · IP $1"
  },
  "yourIp": {
   "message": "Ваш IP $1 ($2)"

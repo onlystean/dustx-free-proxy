@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy: DUSTX Free Proxy</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0f1216;--card:#181c22;--line:#2a313b;--tx:#e6e9ee;--mut:#97a1af}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:#7fb2ff}main{max-width:760px;margin:0 auto;padding:34px 20px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:600;letter-spacing:.06em;font-size:13px;text-decoration:none}.brand img{width:28px;height:28px}
+.lang a{color:var(--mut);text-decoration:none;font-size:13px;padding:3px 7px;border-radius:5px}.lang a.on{color:var(--tx);background:var(--card);border:1px solid var(--line)}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:28px 0 8px}
+.date{color:var(--mut);font-size:14px;margin-bottom:22px}p,li{color:#c9d0d9}ul{padding-left:22px}li{margin-bottom:6px}
+code{background:#232a33;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px}
+[data-l]{display:none}html[lang=en] [data-l=en],html[lang=ru] [data-l=ru]{display:block}
+</style></head><body><main>
+<div class="top"><a class="brand" href="./"><img src="icon.png" alt="">DUSTX FREE PROXY</a>
+<div class="lang"><a href="#en" data-set="en">EN</a> <a href="#ru" data-set="ru">RU</a></div></div>
+
+<div data-l="en">
+<h1>Privacy policy</h1>
+<div class="date">DUSTX Free Proxy browser extension · effective 26 December 2026</div>
+<p>Short version: the extension has no accounts, no analytics and no servers of its own. The developer receives no data about you.</p>
+<h2>What the extension stores</h2>
+<p>Only in your browser (<code>chrome.storage.local</code>), never sent anywhere:</p>
+<ul><li>a cached copy of the public proxy list;</li><li>the connection state (chosen country and proxy);</li><li>recently used countries;</li><li>your current IP address and its country, shown in the popup.</li></ul>
+<p>Removing the extension deletes all of it.</p>
+<h2>Network requests the extension makes</h2>
+<ul>
+<li><b>Proxy list.</b> A public JSON file from GitHub Pages (<code>onlystean.github.io</code>), with GitHub (<code>raw.githubusercontent.com</code>) and jsDelivr (<code>cdn.jsdelivr.net</code>) as mirrors. These services see an ordinary download request (your IP address), like for any website.</li>
+<li><b>Checks.</b> The extension requests <code>https://www.cloudflare.com/cdn-cgi/trace</code> directly and through the chosen proxy to show your IP and to verify the real exit country of the proxy. Cloudflare sees these requests.</li>
+</ul>
+<h2>Public proxies</h2>
+<p>When you connect, the browser sends your traffic through a public proxy run by an unknown third party, taken from open lists on the internet. Its operator can see which sites you open (the content of HTTPS pages stays encrypted) and your IP address. The developer does not run, control or monitor these proxies. Use them to check how a site looks from another country, not to sign in to important accounts.</p>
+<h2>Permissions</h2>
+<ul><li><code>proxy</code>: set the chosen proxy in Chrome and remove it on Disconnect;</li><li><code>storage</code>: the local data listed above;</li><li><code>alarms</code>: while connected, check the proxy every minute and refresh the list every 10 minutes;</li><li><code>privacy</code>: while connected, stop WebRTC from revealing your real IP; restored on Disconnect.</li></ul>
+<h2>Sharing</h2>
+<p>No data is collected, sold or shared with anyone. The extension does not use data for advertising, creditworthiness or any purpose other than its single function.</p>
+<h2>Contact</h2>
+<p>Questions: <a href="https://github.com/onlystean/dustx-free-proxy/issues">GitHub issues</a> or <a href="https://t.me/dustx_win">Telegram DUSTX</a>. Changes to this policy are published on this page.</p>
+</div>
+
+<div data-l="ru">
+<h1>Политика конфиденциальности</h1>
+<div class="date">Расширение DUSTX Free Proxy · действует с 26 декабря 2026</div>
+<p>Коротко: у расширения нет аккаунтов, аналитики и собственных серверов. Разработчик не получает о вас никаких данных.</p>
+<h2>Что хранит расширение</h2>
+<p>Только в вашем браузере (<code>chrome.storage.local</code>), никуда не отправляется:</p>
+<ul><li>копию публичного списка прокси;</li><li>состояние подключения (выбранная страна и прокси);</li><li>недавно выбранные страны;</li><li>ваш текущий IP-адрес и его страну для показа во всплывающем окне.</li></ul>
+<p>При удалении расширения всё это удаляется.</p>
+<h2>Какие запросы делает расширение</h2>
+<ul>
+<li><b>Список прокси.</b> Публичный JSON-файл с GitHub Pages (<code>onlystean.github.io</code>), зеркала: GitHub (<code>raw.githubusercontent.com</code>) и jsDelivr (<code>cdn.jsdelivr.net</code>). Эти сервисы видят обычный запрос на скачивание (ваш IP-адрес), как при открытии любого сайта.</li>
+<li><b>Проверки.</b> Расширение запрашивает <code>https://www.cloudflare.com/cdn-cgi/trace</code> напрямую и через выбранный прокси, чтобы показать ваш IP и проверить реальную страну выхода прокси. Cloudflare видит эти запросы.</li>
+</ul>
+<h2>Публичные прокси</h2>
+<p>При подключении браузер направляет трафик через публичный прокси неизвестного владельца из открытых списков в интернете. Его владелец видит, какие сайты вы открываете (содержимое HTTPS-страниц остаётся зашифрованным), и ваш IP-адрес. Разработчик не управляет этими прокси и не следит за ними. Используйте их, чтобы посмотреть сайт «из другой страны», а не для входа в важные аккаунты.</p>
+<h2>Разрешения</h2>
+<ul><li><code>proxy</code>: включить выбранный прокси в Chrome и убрать его по кнопке «Отключить»;</li><li><code>storage</code>: локальные данные из списка выше;</li><li><code>alarms</code>: пока прокси включён, проверять его раз в минуту и обновлять список раз в 10 минут;</li><li><code>privacy</code>: пока прокси включён, не дать WebRTC раскрыть ваш настоящий IP; после отключения восстанавливается.</li></ul>
+<h2>Передача данных</h2>
+<p>Никакие данные не собираются, не продаются и никому не передаются. Расширение не использует данные для рекламы, оценки кредитоспособности и любых целей, кроме своей единственной функции.</p>
+<h2>Связь</h2>
+<p>Вопросы: <a href="https://github.com/onlystean/dustx-free-proxy/issues">GitHub issues</a> или <a href="https://t.me/dustx_win">Telegram DUSTX</a>. Изменения политики публикуются на этой странице.</p>
+</div>
+</main>
+<script>
+const H = document.documentElement;
+function setLang(l) { H.lang = l; document.querySelectorAll('[data-set]').forEach(a => a.classList.toggle('on', a.dataset.set === l)); }
+document.querySelectorAll('[data-set]').forEach(a => a.onclick = e => { e.preventDefault(); setLang(a.dataset.set); history.replaceState(null, '', '#' + a.dataset.set); });
+setLang(location.hash === '#ru' || (location.hash !== '#en' && /^ru|^uk|^be|^kk/i.test(navigator.language || '')) ? 'ru' : 'en');
+</script></body></html>
