@@ -4,7 +4,8 @@
 # list.json {"t": epoch, "n": candidates, "ok": alive, "c": {CC: [[scheme, host, port, ms, streak, q], ...]}, "v": newest extension release}
 #   per country: steady first (q), then answered in this run, then fast; <= PER_CC. Old clients read fields 0..3 of the first 8.
 #   q 0..100 = how steady the proxy is: run mark (dead 0, trace only 1/3, + one Google pass 2/3, + both 1) averaged over runs (EWMA, A).
-#   Listed: reached Google in this run, or q >= Q_KEEP (a steady one that missed <= F_KEEP runs is still a better bet than a newcomer).
+#   Listed: every proxy alive in this run (the ones that never reached Google sink to the end) + steady ones (q >= Q_KEEP) dead for <= F_KEEP runs:
+#   a steady proxy that missed a run is still a better bet than a newcomer. The client checks each one itself anyway.
 #   v = env EXT_V (workflow: GitHub releases/latest tag); missing/bad -> previous list's v. Popup shows "update available" when v > its version.
 # hist.json {"scheme host port": {"n": runs in a row with Google, "f": dead runs in a row, "q": 0..1, "cc", "ms"}}: a dead proxy stays a candidate for DROP_F runs.
 import importlib.util, json, os, re, shutil, sys, time
@@ -58,7 +59,7 @@ def main():
         k = '%s %s %d' % (x['s'], x['h'], x['p']); v = hist.get(k, {}); g = len(x['g'])
         q = (1 - A) * q0(v) + A * (1 + g) / 3; n = v.get('n', 0) + 1 if g else 0; ms = max(x['ms'], min(x['g'])) if g else x['ms']
         new[k] = {'n': n, 'f': 0, 'q': round(q, 3), 'cc': x['cc'], 'ms': ms}
-        if g or q >= Q_KEEP: c.setdefault(x['cc'], []).append([x['s'], x['h'], x['p'], ms, n, int(q * 100 + .5), g])
+        c.setdefault(x['cc'], []).append([x['s'], x['h'], x['p'], ms, n, int(q * 100 + .5), g])
     for k, v in hist.items():
         f = v.get('f', 0) + 1
         if k in new or f >= DROP_F: continue
