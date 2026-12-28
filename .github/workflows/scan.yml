@@ -1,9 +1,10 @@
 name: scan
-# Every 30 min: check public proxy lists, publish list.json + site to the gh-pages branch (GitHub Pages).
+# About every 30 min: check public proxy lists, publish list.json + site to the gh-pages branch (GitHub Pages).
+# GitHub starts only a small part of the scheduled slots, hence a slot every 10 min; a scheduled run skips the scan while the list is younger than 20 min.
 # No third-party actions: plain git + python3 of the runner.
 on:
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,14 +27,23 @@ jobs:
             for f in list.json hist.json; do git -C src show "FETCH_HEAD:$f" > "prev/$f" 2>/dev/null || rm -f "prev/$f"; done
           fi
           ls -l prev
+      - name: Fresh list?
+        if: github.event_name == 'schedule'
+        run: |
+          age=$(python3 -Ic 'import json,time; print(int(time.time()-json.load(open("prev/list.json"))["t"]))' 2>/dev/null) || age=99999
+          echo "list age ${age}s"
+          if [ "$age" -lt 1200 ]; then echo "SKIP=1" >> "$GITHUB_ENV"; echo "fresh list: scan skipped" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Latest release
+        if: env.SKIP != '1'
         # newest extension version with its zip uploaded -> list.json "v" (popup "update available"); API failure / no zip -> build.py keeps the previous v
         run: |
           v=$(curl -fsS --max-time 20 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" | python3 -Ic 'import json,sys; r=json.load(sys.stdin); print(r["tag_name"].lstrip("v") if any(a.get("name")=="dustx-free-proxy.zip" and a.get("state")=="uploaded" for a in r.get("assets",[])) else "")') || v=
           echo "EXT_V=$v" >> "$GITHUB_ENV"; echo "release: ${v:-?}"
       - name: Scan
+        if: env.SKIP != '1'
         run: python3 -I src/scan/build.py prev out 500
       - name: Publish
+        if: env.SKIP != '1'
         run: |
           cp -r src/site/. out/
           touch out/.nojekyll
@@ -45,6 +55,7 @@ jobs:
           git commit -qm "list $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
       - name: Purge jsDelivr
+        if: env.SKIP != '1'
         # fallback list URL: jsDelivr caches gh-pages files 12 h; purge keeps it as fresh as Pages
         run: curl -fsS -m 30 -o /dev/null "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@gh-pages/list.json" || echo "purge failed (ignored)"
       - name: Keep schedule alive
