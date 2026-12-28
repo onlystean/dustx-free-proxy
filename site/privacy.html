@@ -19,22 +19,27 @@ code{background:#232a33;border:1px solid var(--line);border-radius:5px;padding:1
 
 <div data-l="en">
 <h1>Privacy policy</h1>
-<div class="date">DUSTX Free Proxy browser extension · effective 26 December 2026</div>
+<div class="date">DUSTX Free Proxy browser extension · effective 28 December 2026</div>
 <p>Short version: the extension has no accounts, no analytics and no servers of its own. The developer receives no data about you.</p>
 <h2>What the extension stores</h2>
 <p>Only in your browser (<code>chrome.storage.local</code>), never sent anywhere:</p>
-<ul><li>a cached copy of the public proxy list;</li><li>the connection state (chosen country and proxy);</li><li>recently used countries;</li><li>your current IP address and its country, shown in the popup.</li></ul>
+<ul><li>a cached copy of the public proxy list;</li>
+<li>the results of its own checks: which servers of the list answered your browser and which did not;</li>
+<li>the connection state (chosen country and proxy);</li><li>recently used countries;</li>
+<li>your current IP address and its country, shown in the popup; the address also tells the extension that you moved to another network, so the servers are checked again;</li>
+<li>the last 40 results of checks and connections (time, country, proxy address, error), for troubleshooting.</li></ul>
 <p>Removing the extension deletes all of it.</p>
 <h2>Network requests the extension makes</h2>
 <ul>
 <li><b>Proxy list.</b> A public JSON file from GitHub Pages (<code>onlystean.github.io</code>), with GitHub (<code>raw.githubusercontent.com</code>) and jsDelivr (<code>cdn.jsdelivr.net</code>) as mirrors. These services see an ordinary download request (your IP address), like for any website.</li>
-<li><b>Checks.</b> The extension requests <code>https://www.cloudflare.com/cdn-cgi/trace</code> directly and through the chosen proxy to show your IP and to verify the real exit country of the proxy. Cloudflare sees these requests.</li>
+<li><b>Your address.</b> The extension requests <code>https://www.cloudflare.com/cdn-cgi/trace</code> directly to show your IP address and its country. Cloudflare sees this request, like for any website.</li>
+<li><b>Checks of the servers.</b> The list is only a set of candidates: your browser itself finds out which of them answer it. It does so when you open the popup (a full check at most once in 10 minutes, or when you press the refresh button), when you connect, and every 30 seconds while connected; nothing is checked in the background while the proxy is off. A check is a small request sent through the proxy being checked: <code>/cdn-cgi/trace</code> on a one-time name under a Cloudflare domain (<code>cloudflareaccess.com</code>, <code>cloudflarestream.com</code>, <code>videodelivery.net</code>, <code>r2.dev</code>, <code>cloudflareworkers.com</code>, <code>encryptedsni.com</code>), which returns the exit address and country of the proxy, and <code>/generate_204</code> on a one-time <code>appspot.com</code> name or on <code>www.google.com</code>, which shows that the proxy passes traffic. These requests carry no cookies and nothing about you; a one-time name holds only a random code and the address of the proxy being checked. The proxy, Cloudflare and Google see such a request, and the proxy also sees your IP address.</li>
 <li><b>Update.</b> Only when you click <b>Update</b> in the popup: a tab downloads the new release zip from GitHub (<code>github.com</code>) and the extensions page opens. The newest version number comes inside the proxy list.</li>
 </ul>
 <h2>Public proxies</h2>
-<p>When you connect, the browser sends your traffic through a public proxy run by an unknown third party, taken from open lists on the internet. Its operator can see which sites you open (the content of HTTPS pages stays encrypted) and your IP address. The developer does not run, control or monitor these proxies. Use them to check how a site looks from another country, not to sign in to important accounts.</p>
+<p>When you connect, the browser sends your traffic through a public proxy run by an unknown third party, taken from open lists on the internet. Its operator can see which sites you open (the content of HTTPS pages stays encrypted) and your IP address. The developer does not run, control or monitor these proxies. With a SOCKS4 proxy, the names of the sites (and the one-time names of the checks) are looked up by the DNS of your own network, as without a proxy: this proxy type cannot do it. Use public proxies to check how a site looks from another country, not to sign in to important accounts.</p>
 <h2>Permissions</h2>
-<ul><li><code>proxy</code>: set the chosen proxy in Chrome and remove it on Disconnect;</li><li><code>storage</code>: the local data listed above;</li><li><code>alarms</code>: while connected, check the proxy every minute and refresh the list every 10 minutes;</li><li><code>privacy</code>: while connected, stop WebRTC from revealing your real IP; restored on Disconnect.</li></ul>
+<ul><li><code>proxy</code>: set the chosen proxy in Chrome and remove it on Disconnect;</li><li><code>storage</code>: the local data listed above;</li><li><code>alarms</code>: while connected, check the proxy every 30 seconds and refresh the list every 10 minutes;</li><li><code>privacy</code>: while connected, stop WebRTC from revealing your real IP; restored on Disconnect.</li></ul>
 <h2>Sharing</h2>
 <p>No data is collected, sold or shared with anyone. The extension does not use data for advertising, creditworthiness or any purpose other than its single function.</p>
 <h2>Contact</h2>
@@ -43,22 +48,27 @@ code{background:#232a33;border:1px solid var(--line);border-radius:5px;padding:1
 
 <div data-l="ru">
 <h1>Политика конфиденциальности</h1>
-<div class="date">Расширение DUSTX Free Proxy · действует с 26 декабря 2026</div>
+<div class="date">Расширение DUSTX Free Proxy · действует с 28 декабря 2026</div>
 <p>Коротко: у расширения нет аккаунтов, аналитики и собственных серверов. Разработчик не получает о вас никаких данных.</p>
 <h2>Что хранит расширение</h2>
 <p>Только в вашем браузере (<code>chrome.storage.local</code>), никуда не отправляется:</p>
-<ul><li>копию публичного списка прокси;</li><li>состояние подключения (выбранная страна и прокси);</li><li>недавно выбранные страны;</li><li>ваш текущий IP-адрес и его страну для показа во всплывающем окне.</li></ul>
+<ul><li>копию публичного списка прокси;</li>
+<li>результаты собственных проверок: какие серверы из списка ответили вашему браузеру, а какие нет;</li>
+<li>состояние подключения (выбранная страна и прокси);</li><li>недавно выбранные страны;</li>
+<li>ваш текущий IP-адрес и его страну для показа во всплывающем окне; по адресу расширение также понимает, что вы перешли в другую сеть, и проверяет серверы заново;</li>
+<li>последние 40 результатов проверок и подключений (время, страна, адрес прокси, ошибка) для разбора неполадок.</li></ul>
 <p>При удалении расширения всё это удаляется.</p>
 <h2>Какие запросы делает расширение</h2>
 <ul>
 <li><b>Список прокси.</b> Публичный JSON-файл с GitHub Pages (<code>onlystean.github.io</code>), зеркала: GitHub (<code>raw.githubusercontent.com</code>) и jsDelivr (<code>cdn.jsdelivr.net</code>). Эти сервисы видят обычный запрос на скачивание (ваш IP-адрес), как при открытии любого сайта.</li>
-<li><b>Проверки.</b> Расширение запрашивает <code>https://www.cloudflare.com/cdn-cgi/trace</code> напрямую и через выбранный прокси, чтобы показать ваш IP и проверить реальную страну выхода прокси. Cloudflare видит эти запросы.</li>
+<li><b>Ваш адрес.</b> Расширение запрашивает <code>https://www.cloudflare.com/cdn-cgi/trace</code> напрямую, чтобы показать ваш IP-адрес и его страну. Cloudflare видит этот запрос, как при открытии любого сайта.</li>
+<li><b>Проверки серверов.</b> Список содержит только кандидатов: какие из них отвечают, ваш браузер выясняет сам. Он делает это, когда вы открываете окно расширения (полная проверка не чаще раза в 10 минут или по кнопке обновления), при подключении и каждые 30 секунд, пока прокси включён; пока прокси выключен, в фоне ничего не проверяется. Проверка — это небольшой запрос через проверяемый прокси: <code>/cdn-cgi/trace</code> на одноразовое имя в домене Cloudflare (<code>cloudflareaccess.com</code>, <code>cloudflarestream.com</code>, <code>videodelivery.net</code>, <code>r2.dev</code>, <code>cloudflareworkers.com</code>, <code>encryptedsni.com</code>), который возвращает адрес и страну выхода прокси, и <code>/generate_204</code> на одноразовое имя в <code>appspot.com</code> или на <code>www.google.com</code>, который показывает, что прокси пропускает трафик. В этих запросах нет cookie и ничего о вас; одноразовое имя содержит только случайный код и адрес проверяемого прокси. Такой запрос видят прокси, Cloudflare и Google, а прокси видит ещё и ваш IP-адрес.</li>
 <li><b>Обновление.</b> Только когда вы нажимаете <b>«Обновить»</b> в окне расширения: вкладка скачивает архив новой версии с GitHub (<code>github.com</code>) и открывается страница расширений. Номер новой версии приходит вместе со списком прокси.</li>
 </ul>
 <h2>Публичные прокси</h2>
-<p>При подключении браузер направляет трафик через публичный прокси неизвестного владельца из открытых списков в интернете. Его владелец видит, какие сайты вы открываете (содержимое HTTPS-страниц остаётся зашифрованным), и ваш IP-адрес. Разработчик не управляет этими прокси и не следит за ними. Используйте их, чтобы посмотреть сайт «из другой страны», а не для входа в важные аккаунты.</p>
+<p>При подключении браузер направляет трафик через публичный прокси неизвестного владельца из открытых списков в интернете. Его владелец видит, какие сайты вы открываете (содержимое HTTPS-страниц остаётся зашифрованным), и ваш IP-адрес. Разработчик не управляет этими прокси и не следит за ними. Через прокси типа SOCKS4 имена сайтов (и одноразовые имена проверок) определяет DNS вашей собственной сети, как без прокси: этот тип прокси сам этого не умеет. Используйте публичные прокси, чтобы посмотреть сайт «из другой страны», а не для входа в важные аккаунты.</p>
 <h2>Разрешения</h2>
-<ul><li><code>proxy</code>: включить выбранный прокси в Chrome и убрать его по кнопке «Отключить»;</li><li><code>storage</code>: локальные данные из списка выше;</li><li><code>alarms</code>: пока прокси включён, проверять его раз в минуту и обновлять список раз в 10 минут;</li><li><code>privacy</code>: пока прокси включён, не дать WebRTC раскрыть ваш настоящий IP; после отключения восстанавливается.</li></ul>
+<ul><li><code>proxy</code>: включить выбранный прокси в Chrome и убрать его по кнопке «Отключить»;</li><li><code>storage</code>: локальные данные из списка выше;</li><li><code>alarms</code>: пока прокси включён, проверять его каждые 30 секунд и обновлять список раз в 10 минут;</li><li><code>privacy</code>: пока прокси включён, не дать WebRTC раскрыть ваш настоящий IP; после отключения восстанавливается.</li></ul>
 <h2>Передача данных</h2>
 <p>Никакие данные не собираются, не продаются и никому не передаются. Расширение не использует данные для рекламы, оценки кредитоспособности и любых целей, кроме своей единственной функции.</p>
 <h2>Связь</h2>

@@ -3,7 +3,7 @@
   "message": "DUSTX Free Proxy"
  },
  "desc": {
-  "message": "Free proxies by country in one click. Public proxy list, checked automatically every 30 minutes."
+  "message": "Free proxies by country in one click. The browser itself checks the public list and shows only the servers that answer you."
  },
  "off": {
   "message": "Off"
@@ -35,9 +35,6 @@
  "listErr": {
   "message": "The list did not load: $1"
  },
- "loading": {
-  "message": "Loading the list…"
- },
  "recent": {
   "message": "Recent"
  },
@@ -56,11 +53,11 @@
  "warn": {
   "message": "Public proxies: the operator can see which sites you open. Do not sign in to important accounts."
  },
- "stUpdating": {
-  "message": "updating the list"
+ "stRace": {
+  "message": "checking $1 servers at once"
  },
- "stChecking": {
-  "message": "checking server $1 of $2"
+ "stVerify": {
+  "message": "checking traffic through the server"
  },
  "errDown": {
   "message": "Servers of this country are not responding right now. Try another country."
@@ -76,5 +73,32 @@
  },
  "updHint": {
   "message": "Downloads the zip and opens Extensions: drag the zip onto that page, it replaces this version."
+ },
+ "scanRun": {
+  "message": "Checking which servers answer you: $1 of $2"
+ },
+ "scanning": {
+  "message": "Looking for servers that answer from your network…"
+ },
+ "none": {
+  "message": "No server answered right now. Free proxies come and go: press ↻ in a few minutes."
+ },
+ "rescan": {
+  "message": "Check again"
+ },
+ "errNet": {
+  "message": "No internet connection: the servers could not be checked."
+ },
+ "errSwitch": {
+  "message": "Servers of this country are not responding right now. The previous connection is kept."
+ },
+ "errLost": {
+  "message": "The server stopped responding and no other server of this country answered. The proxy is off."
+ },
+ "weak": {
+  "message": "unstable server"
+ },
+ "steady": {
+  "message": "Steady server: it has been answering the list checks for hours"
  }
 }
