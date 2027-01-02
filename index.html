@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUSTX Free Proxy: free proxies by country for Chrome</title>
+<meta name="description" content="Free Chrome extension: public proxies by country in one click. Your browser checks by itself which servers answer it and shows only those. No sign-up, no own servers.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0f1216;--card:#181c22;--line:#2a313b;--tx:#e6e9ee;--mut:#97a1af;--ok:#2fbf71}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:#7fb2ff}
+main{max-width:980px;margin:0 auto;padding:34px 20px 40px;display:grid;grid-template-columns:1fr 320px;gap:44px;align-items:start}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:600;letter-spacing:.06em;font-size:13px}
+.brand img{width:28px;height:28px}
+.lang a{color:var(--mut);text-decoration:none;font-size:13px;padding:3px 7px;border-radius:5px}
+.lang a.on{color:var(--tx);background:var(--card);border:1px solid var(--line)}
+h1{font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--mut);margin:0 0 22px;font-size:17px}
+.btn{display:inline-block;background:var(--ok);color:#06210f;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:9px;font-size:17px}
+.btn:hover{filter:brightness(1.08)}
+.btn2{display:inline-block;margin-left:12px;color:var(--tx);text-decoration:none;padding:12px 18px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.meta{color:var(--mut);font-size:13px;margin:10px 0 30px}
+ol{list-style:none;counter-reset:s;padding:0;margin:0 0 28px}
+ol li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+ol li:before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:#22332a;color:var(--ok);font-weight:700;text-align:center;line-height:26px;font-size:14px}
+code{background:#232a33;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px;white-space:nowrap}
+h2{font-size:18px;margin:26px 0 10px}
+ul{margin:0;padding-left:20px;color:var(--mut)}ul li{margin-bottom:5px}
+.warn{border:1px solid #5a4a22;background:#2a2414;color:#e9d39a;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:22px}
+.pic{display:block;max-width:100%;height:auto;margin-top:12px;border-radius:8px;border:1px solid var(--line)}
+.copy{font:inherit;font-size:13px;color:var(--tx);background:#232a33;border:1px solid var(--line);border-radius:6px;padding:1px 9px;cursor:pointer}
+.copy:hover{border-color:var(--ok)}.copy.ok{color:var(--ok);border-color:var(--ok)}
+.nw{white-space:nowrap}.manual ol{margin-bottom:10px}.note{color:var(--mut);font-size:14px;margin:0 0 28px}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);display:block}
+.live{color:var(--ok)}
+footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+[data-l]{display:none}html[lang=en] [data-l=en],html[lang=ru] [data-l=ru]{display:revert}
+.manual{display:none}body.nostore .manual{display:block}body.nostore .store{display:none}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:28px;padding-top:22px}h1{font-size:27px}.shot{max-width:320px;margin:0 auto}.btn2{margin:12px 0 0}}
+</style></head><body>
+<main>
+<section>
+<div class="top"><div class="brand"><img src="icon.png" alt="">DUSTX FREE PROXY</div>
+<div class="lang"><a href="#en" data-set="en">EN</a> <a href="#ru" data-set="ru">RU</a></div></div>
+
+<div data-l="en">
+<h1>Free proxies by country for Chrome</h1>
+<p class="lead">Need to see a site "from another country" once? Open the extension: in about half a minute your browser finds out which public proxies answer it and shows only those countries. Pick one and the whole browser goes through it. No sign-up, no payment.</p>
+</div>
+<div data-l="ru">
+<h1>Бесплатные прокси по странам для Chrome</h1>
+<p class="lead">Нужно разово посмотреть сайт «из другой страны»? Откройте расширение: примерно за полминуты браузер сам выяснит, какие публичные прокси ему отвечают, и покажет только эти страны. Выберите страну, и весь браузер пойдёт через неё. Без регистрации и оплаты.</p>
+</div>
+
+<div class="store"><a class="btn" id="storeBtn" href="#"><span data-l="en">Add to Chrome: free</span><span data-l="ru">Установить в Chrome бесплатно</span></a></div>
+<div class="manual"><a class="btn" id="zipBtn" href="https://github.com/onlystean/dustx-free-proxy/releases/latest/download/dustx-free-proxy.zip"><span data-l="en">Download the extension (.zip)</span><span data-l="ru">Скачать расширение (.zip)</span></a></div>
+<div class="meta"><span data-l="en">Chrome, Edge, Brave, Opera, Yandex Browser on desktop</span><span data-l="ru">Chrome, Edge, Brave, Opera, Яндекс Браузер на компьютере</span> · <span class="live" id="live"></span></div>
+
+<div class="manual">
+<h2 data-l="en">Install in 1 minute</h2><h2 data-l="ru">Установка за 1 минуту</h2>
+<ol data-l="en">
+<li>Download the zip with the green button above. <b>Do not unpack it.</b></li>
+<li>Copy the address <code>chrome://extensions</code> <button class="copy" type="button" data-c="chrome://extensions">Copy</button>, paste it into the address bar and press Enter. Turn on <b>Developer mode</b> at the top right.
+<img class="pic" src="inst-dev-en.png" width="455" height="108" loading="lazy" alt="chrome://extensions page, Developer mode switch at the top right"></li>
+<li>Click the downloads icon on the toolbar and drag <b class="nw">dustx-free-proxy.zip</b> onto the page. Release when "Drop to install" appears. No downloads icon? Drag the file from your Downloads folder.
+<img class="pic" src="inst-drop-en.png" width="442" height="453" loading="lazy" alt="Downloads bubble: drag the zip onto the extensions page"></li>
+<li>Done: the globe icon is on the toolbar. No icon? Puzzle button, then pin. The zip can be deleted now. <b>Keep Developer mode on</b>: while it is off, the extension is disabled.
+<img class="pic" src="inst-done.png" width="442" height="46" loading="lazy" alt="Extension icon on the toolbar"></li>
+</ol>
+<ol data-l="ru">
+<li>Скачайте архив зелёной кнопкой выше. <b>Распаковывать не нужно.</b></li>
+<li>Скопируйте адрес <code>chrome://extensions</code> <button class="copy" type="button" data-c="chrome://extensions">Копировать</button>, вставьте в адресную строку и нажмите Enter. Справа вверху включите <b>«Режим разработчика»</b>.
+<img class="pic" src="inst-dev-ru.png" width="455" height="108" loading="lazy" alt="Страница chrome://extensions, переключатель режима разработчика справа вверху"></li>
+<li>Нажмите значок загрузок на панели и перетащите <b class="nw">dustx-free-proxy.zip</b> на страницу. Отпустите, когда появится надпись «Чтобы установить расширение, перетащите его». Значка нет? Перетащите файл из папки «Загрузки».
+<img class="pic" src="inst-drop-ru.png" width="550" height="453" loading="lazy" alt="Список загрузок: перетащите архив на страницу расширений"></li>
+<li>Готово: значок с глобусом на панели. Нет значка? Кнопка-пазл, затем «Закрепить». Архив теперь можно удалить. <b>Не выключайте режим разработчика</b>: пока он выключен, расширение не работает.
+<img class="pic" src="inst-done.png" width="442" height="46" loading="lazy" alt="Значок расширения на панели"></li>
+</ol>
+<p class="note" data-l="en">Dragging does not work? Unpack the zip to a folder you will keep, click <b>Load unpacked</b> on the same page and select that folder.</p>
+<p class="note" data-l="ru">Не получается перетащить? Распакуйте архив в папку, которую не будете удалять, на той же странице нажмите <b>«Загрузить распакованное расширение»</b> и выберите эту папку.</p>
+<p class="note" data-l="en"><b>Updates.</b> When a new version is out, the extension window shows an <b>Update</b> button: it downloads the new zip and opens the extensions page. Drag the zip onto it the same way: it replaces the installed copy, recent countries stay. Have version 1.1.0? It has no such button: remove it once (<b>Remove</b> on its card) and install the new zip.</p>
+<p class="note" data-l="ru"><b>Обновления.</b> Когда выходит новая версия, в окне расширения появляется кнопка <b>«Обновить»</b>: она скачает новый архив и откроет страницу расширений. Перетащите архив на неё так же, как при установке: он заменит установленную копию, недавние страны сохранятся. Стоит версия 1.1.0? В ней такой кнопки нет: один раз удалите её (<b>«Удалить»</b> на карточке) и установите новый архив.</p>
+</div>
+
+<h2 data-l="en">What it does</h2><h2 data-l="ru">Что умеет</h2>
+<ul data-l="en">
+<li>Only the countries whose servers answer your browser right now: it checks them by itself, from your own network, when you open the window (about half a minute). Search by name.</li>
+<li>Connecting takes seconds: several servers are tried at once, and the one that passes real traffic is used. You see the real exit country and your new IP.</li>
+<li>While connected, the server is checked every 30 seconds. It stopped answering: the extension switches to another one in the same country.</li>
+<li>One "Disconnect" button; after a browser restart the proxy is always off.</li>
+<li>Local addresses and your home network stay direct. WebRTC cannot leak your real IP while connected.</li>
+<li>The candidates come from open sources; GitHub Actions re-checks them about every 30 minutes: <a href="https://github.com/onlystean/dustx-free-proxy">source code</a>, <a href="list.json">list.json</a>.</li>
+</ul>
+<ul data-l="ru">
+<li>Только страны, серверы которых отвечают вашему браузеру прямо сейчас: он сам проверяет их из вашей сети, когда вы открываете окно (примерно полминуты). Поиск по названию.</li>
+<li>Подключение за секунды: несколько серверов пробуются сразу, выбирается тот, через который реально идёт трафик. Видны реальная страна выхода и ваш новый IP.</li>
+<li>Пока прокси включён, сервер проверяется каждые 30 секунд. Перестал отвечать: расширение само переключится на другой в той же стране.</li>
+<li>Одна кнопка «Отключить»; после перезапуска браузера прокси всегда выключен.</li>
+<li>Локальные адреса и домашняя сеть идут напрямую. WebRTC не раскроет ваш настоящий IP.</li>
+<li>Кандидаты берутся из открытых источников; GitHub Actions перепроверяет их примерно каждые 30 минут: <a href="https://github.com/onlystean/dustx-free-proxy">исходный код</a>, <a href="list.json">list.json</a>.</li>
+</ul>
+
+<div class="warn" data-l="en"><b>Important.</b> These are public free proxies run by unknown people: slow, short-lived, and the operator can see which sites you open (HTTPS content stays encrypted). Good for checking a site or a price from another country; do not sign in to important accounts while connected.</div>
+<div class="warn" data-l="ru"><b>Важно.</b> Это публичные бесплатные прокси неизвестных владельцев: медленные, часто меняются, и владелец видит, какие сайты вы открываете (содержимое HTTPS зашифровано). Подходит, чтобы проверить сайт или цену из другой страны; не входите в важные аккаунты при подключении.</div>
+</section>
+<aside><img class="shot" id="shot" src="shot-en.png" alt="Extension popup: list of countries"></aside>
+</main>
+<footer><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="ru">Политика конфиденциальности</span></a>
+<a href="https://github.com/onlystean/dustx-free-proxy">GitHub</a>
+<a href="https://github.com/onlystean/dustx-free-proxy/issues"><span data-l="en">Report a problem</span><span data-l="ru">Сообщить о проблеме</span></a>
+<a href="https://t.me/dustx_win">Telegram DUSTX</a></footer>
+<script>
+const STORE = ''; // Chrome Web Store item URL; empty = manual zip install
+if (STORE) document.getElementById('storeBtn').href = STORE; else document.body.classList.add('nostore');
+const H = document.documentElement;
+function setLang(l) { H.lang = l; document.querySelectorAll('[data-set]').forEach(a => a.classList.toggle('on', a.dataset.set === l)); document.getElementById('shot').src = 'shot-' + l + '.png'; live(); }
+document.querySelectorAll('[data-set]').forEach(a => a.onclick = e => { e.preventDefault(); setLang(a.dataset.set); history.replaceState(null, '', '#' + a.dataset.set); });
+document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+  const o = b.dataset.o || (b.dataset.o = b.textContent), done = () => { b.textContent = H.lang === 'ru' ? 'Скопировано' : 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 2000); };
+  const sel = () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); };
+  (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.c) : Promise.reject()).then(done, sel);
+});
+let J = null;
+function live() {
+  if (!J) return; const cc = Object.keys(J.c), n = cc.reduce((a, k) => a + J.c[k].length, 0), m = Math.max(0, Math.round((Date.now() / 1000 - J.t) / 60));
+  document.getElementById('live').textContent = H.lang === 'ru' ? 'в списке сейчас: стран ' + cc.length + ', серверов ' + n + ' · обновлён ' + m + ' мин назад'
+    : 'in the list now: ' + cc.length + ' countries, ' + n + ' servers · updated ' + m + ' min ago';
+}
+setLang(location.hash === '#ru' || (location.hash !== '#en' && /^ru|^uk|^be|^kk/i.test(navigator.language || '')) ? 'ru' : 'en');
+fetch('list.json', { cache: 'no-store' }).then(r => r.json()).then(j => { J = j; live(); }).catch(() => {});
+</script></body></html>
